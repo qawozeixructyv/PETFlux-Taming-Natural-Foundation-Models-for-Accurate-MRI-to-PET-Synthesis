@@ -1,0 +1,11 @@
+model:
+  base: black-forest-labs/FLUX.1-Kontext-dev
+  adapter: null
+  dtype: bfloat16
+  device: cuda
+generation:
+  steps: 28
+  guidance: 2.5
+  seed: 42
+  max_side: 1024
+

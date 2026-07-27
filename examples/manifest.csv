@@ -1,0 +1,3 @@
+source,target,prompt,subject_id,age,sex,diagnosis
+images/example_mri.png,images/example_pet.png,Generate an AV45 PET image from this MRI.,demo-001,72,F,CN
+

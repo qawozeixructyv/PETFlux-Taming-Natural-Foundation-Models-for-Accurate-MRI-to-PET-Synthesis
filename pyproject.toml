@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "medkontext"
+version = "0.1.0"
+description = "Configuration-driven paired medical image translation with FLUX Kontext"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "MedKontext contributors" }]
+dependencies = [
+  "numpy>=1.26", "Pillow>=10.0", "PyYAML>=6.0", "torch>=2.2",
+  "diffusers>=0.35", "transformers>=4.44", "accelerate>=0.33",
+  "peft>=0.12", "safetensors>=0.4", "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+metrics = ["scikit-image>=0.23", "lpips>=0.1.4"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+medkontext = "medkontext.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medkontext"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
